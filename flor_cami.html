@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Feliz 21 de Septiembre, Mi Amor</title>
+    <!-- Bootstrap CDN -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe6f0 0%, #fffbe6 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+        }
+        .container-bg {
+            background: rgba(255,255,255,0.97);
+            border-radius: 28px;
+            box-shadow: 0 8px 32px rgba(255, 182, 193, 0.25);
+            padding: 2.5rem 1.5rem 2rem 1.5rem;
+            margin-top: 2.5rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+        h1 {
+            color: #e75480;
+            font-size: 2.2em;
+            margin-bottom: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px #ffe6f0;
+            text-align: center;
+        }
+        p {
+            color: #444;
+            font-size: 1.15em;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+        .dedication {
+            background: #ffe6f0;
+            border-radius: 16px;
+            padding: 22px;
+            margin-top: 32px;
+            color: #e75480;
+            font-size: 1.1em;
+            font-style: italic;
+            box-shadow: 0 2px 12px #ffe6f0;
+            text-align: center;
+        }
+        .canvas-flowers {
+            display: block;
+            margin: 0 auto 24px auto;
+            background: linear-gradient(135deg, #fffbe6 60%, #ffe6f0 100%);
+            border-radius: 18px;
+            box-shadow: 0 2px 16px #ffe6f0;
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+        }
+        .heart {
+            color: #e75480;
+            font-size: 2em;
+            animation: pulse 1.5s infinite alternate;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1);}
+            100% { transform: scale(1.15);}
+        }
+        @media (max-width: 600px) {
+            .container-bg {
+                padding: 1.2rem 0.5rem 1.2rem 0.5rem;
+                margin-top: 1rem;
+                margin-bottom: 1rem;
+            }
+            h1 {
+                font-size: 1.3em;
+            }
+            .canvas-flowers {
+                max-width: 98vw;
+                min-width: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container container-bg shadow-lg">
+        <h1>🌻 Flores Amarillas para Vos 🌻</h1>
+        <p>
+            En este día de septiembre florecen los girasoles,<br>
+            y en cada pétalo dorado va mi amor para vos.<br>
+            Que la luz de estas flores ilumine tu sonrisa,<br>
+            y que siempre encuentres primavera en mi corazón.
+        </p>
+        <!-- Canvas de flores -->
+        <div style="width:100%;display:flex;justify-content:center;">
+            <canvas id="floresCanvas" width="500" height="260" class="canvas-flowers"></canvas>
+        </div>
+        <div class="dedication">
+            Para mi novia hermosa:<br>
+            Gracias por llenar mis días de color y alegría.<br>
+            <span class="heart">♥</span> ¡Te amo mucho! <span class="heart">♥</span>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    // Responsive canvas
+    function resizeCanvas() {
+        const canvas = document.getElementById('floresCanvas');
+        const parent = canvas.parentElement;
+        const ratio = 500/260;
+        let width = parent.offsetWidth > 520 ? 500 : parent.offsetWidth-10;
+        width = Math.max(width, 220);
+        canvas.width = width;
+        canvas.height = width/ratio;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Dibuja pétalos con bordes y detalles
+    function drawDetailedPetal(ctx, scale) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(10*scale, -8*scale, 18*scale, -18*scale, 0, -38*scale);
+        ctx.bezierCurveTo(-18*scale, -18*scale, -10*scale, -8*scale, 0, 0);
+        ctx.closePath();
+        // Degradado pétalo
+        let grad = ctx.createLinearGradient(0, 0, 0, -38*scale);
+        grad.addColorStop(0, "#ffe066");
+        grad.addColorStop(0.7, "#ffd700");
+        grad.addColorStop(1, "#ffea94");
+        ctx.fillStyle = grad;
+        ctx.shadowColor = "#ffe066";
+        ctx.shadowBlur = 8;
+        ctx.globalAlpha = 0.96;
+        ctx.fill();
+        // Borde
+        ctx.globalAlpha = 0.7;
+        ctx.lineWidth = 1.2*scale;
+        ctx.strokeStyle = "#e6b800";
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.restore();
+    }
+
+    // Dibuja un girasol con más detalle
+    function drawSunflower(ctx, x, y, scale=1, angle=0) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+
+        // Pétalos dobles para más realismo
+        for (let layer = 0; layer < 2; layer++) {
+            for (let i = 0; i < 20; i++) {
+                ctx.save();
+                ctx.rotate((2 * Math.PI / 20) * i + (layer ? Math.PI/20 : 0));
+                drawDetailedPetal(ctx, scale * (layer ? 0.92 : 1));
+                ctx.restore();
+            }
+        }
+
+        // Centro marrón oscuro con textura y brillo
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, 18*scale, 0, 2 * Math.PI);
+        let grad = ctx.createRadialGradient(0,0,6*scale, 0,0,18*scale);
+        grad.addColorStop(0, "#a86b2d");
+        grad.addColorStop(0.7, "#7c4f1d");
+        grad.addColorStop(1, "#4e2e0e");
+        ctx.fillStyle = grad;
+        ctx.shadowColor = "#b07d3c";
+        ctx.shadowBlur = 10;
+        ctx.fill();
+
+        // Semillas en espiral de Fibonacci
+        for (let i = 0; i < 60; i++) {
+            let phi = Math.PI * (3 - Math.sqrt(5));
+            let r = 15*scale * Math.sqrt(i/60);
+            let a = i * phi;
+            ctx.beginPath();
+            ctx.arc(Math.cos(a)*r, Math.sin(a)*r, 1.1*scale, 0, 2*Math.PI);
+            ctx.fillStyle = i%2==0 ? "#ffe6a1" : "#fffbe6";
+            ctx.globalAlpha = 0.7;
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.restore();
+
+        // Brillo en el centro
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(-5*scale, -5*scale, 5*scale, 0, 2*Math.PI);
+        ctx.fillStyle = "rgba(255,255,255,0.18)";
+        ctx.fill();
+        ctx.restore();
+
+        ctx.restore();
+    }
+
+    // Dibuja tallo y hojas para ramo con detalles
+    function drawStem(ctx, x, y, height, angle=0, color="#6ab04c") {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(0, height*0.3, -10, height*0.7, 0, height);
+        ctx.lineWidth = 7;
+        ctx.strokeStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 6;
+        ctx.stroke();
+
+        // Hoja izquierda
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(-13, height*0.5, 13, 22, -Math.PI/6, 0, 2*Math.PI);
+        let gradL = ctx.createLinearGradient(-26, height*0.5, 0, height*0.5);
+        gradL.addColorStop(0, "#b6f7a7");
+        gradL.addColorStop(1, "#7ed957");
+        ctx.fillStyle = gradL;
+        ctx.globalAlpha = 0.8;
+        ctx.fill();
+        ctx.restore();
+
+        // Hoja derecha
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(13, height*0.7, 13, 22, Math.PI/6, 0, 2*Math.PI);
+        let gradR = ctx.createLinearGradient(0, height*0.7, 26, height*0.7);
+        gradR.addColorStop(0, "#b6f7a7");
+        gradR.addColorStop(1, "#7ed957");
+        ctx.fillStyle = gradR;
+        ctx.fill();
+        ctx.restore();
+
+        ctx.globalAlpha = 1;
+        ctx.restore();
+    }
+
+    // Dibuja un lazo en el ramo con más detalle
+    function drawRibbon(ctx, x, y, width=60, height=22) {
+        ctx.save();
+        ctx.translate(x, y);
+        // Cinta central
+        ctx.beginPath();
+        ctx.ellipse(0, 0, width/2.5, height/2, 0, 0, 2*Math.PI);
+        let grad = ctx.createLinearGradient(-width/2.5, 0, width/2.5, 0);
+        grad.addColorStop(0, "#e75480");
+        grad.addColorStop(1, "#ffb6b9");
+        ctx.fillStyle = grad;
+        ctx.shadowColor = "#e75480";
+        ctx.shadowBlur = 8;
+        ctx.globalAlpha = 0.88;
+        ctx.fill();
+        // Lazos
+        for(let side of [-1,1]) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(side*width/2.5, 0);
+            ctx.bezierCurveTo(
+                side*width/1.5, height*0.7,
+                side*width/1.5, height*1.5,
+                side*width/3, height*1.5
+            );
+            ctx.lineTo(0, height/2);
+            ctx.closePath();
+            let gradL = ctx.createLinearGradient(0, 0, side*width/2, height*1.5);
+            gradL.addColorStop(0, "#ffb6b9");
+            gradL.addColorStop(1, "#ffe6f0");
+            ctx.fillStyle = gradL;
+            ctx.globalAlpha = 0.7;
+            ctx.fill();
+            ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+        ctx.restore();
+    }
+
+    // Animación de ramo de girasoles
+    function animateBouquet() {
+        resizeCanvas();
+        const canvas = document.getElementById('floresCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Ajuste responsivo
+        const baseW = canvas.width;
+        const baseH = canvas.height;
+        const centerX = baseW/2;
+        const baseY = baseH/2 - 30;
+
+        // Posiciones y ángulos para ramo
+        const bouquet = [
+            {x: centerX, y: baseY, scale: baseW/500*1.1, angle: 0, sway: 0.5},
+            {x: centerX-50, y: baseY+15, scale: baseW/500*0.95, angle: -0.18, sway: 1.2},
+            {x: centerX+50, y: baseY+15, scale: baseW/500*0.95, angle: 0.18, sway: 1.7},
+            {x: centerX-25, y: baseY+40, scale: baseW/500*0.8, angle: -0.28, sway: 2.1},
+            {x: centerX+25, y: baseY+40, scale: baseW/500*0.8, angle: 0.28, sway: 2.7},
+        ];
+
+        const t = Date.now() * 0.002;
+        // Tallo y hojas primero
+        bouquet.forEach((f, i) => {
+            const sway = Math.sin(t + f.sway) * 8 * (baseW/500);
+            // Guarda el sway en el objeto para usarlo igual en la flor
+            f._sway = sway;
+            drawStem(ctx, f.x + sway, baseH-60, (baseH-60)-(f.y), f.angle, "#6ab04c");
+        });
+
+        // Flores encima de los tallos (usan el mismo sway que el tallo)
+        bouquet.forEach((f, i) => {
+            drawSunflower(ctx, f.x + f._sway, f.y, f.scale, f.angle);
+        });
+
+        // Lazo del ramo
+        drawRibbon(ctx, centerX, baseH-40, 70*baseW/500, 28*baseH/260);
+
+        requestAnimationFrame(animateBouquet);
+    }
+    animateBouquet();
+    </script>
+</body>
+</html>
